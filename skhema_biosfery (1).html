@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема біосфери</title>
+<style>
+:root{color-scheme:light;--bg:#e9f0ec;--panel:#fff;--ink:#14322b;--line:#b9ccc2;--a:#2f7d4a;--ok:#1d7a3a;--bad:#b3261e;--sky:#cfe6f5;--land:#a98a62;--soil:#7a5b3a;--sea:#5d9ccc;--tree:#2f7d4a;--lb:#fff;--lt:#14322b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1f1a;--panel:#172b25;--ink:#e6f0ea;--line:#355046;--a:#6fc48a;--ok:#7fd69a;--bad:#ff8a80;--sky:#1d3a52;--land:#5b4a35;--soil:#3f3123;--sea:#1f4f78;--tree:#6fc48a;--lb:#172b25;--lt:#e6f0ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Verdana,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:8px 0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+svg{width:100%;height:auto;display:block}
+.lab{cursor:pointer}
+.lab rect{fill:var(--lb);stroke:var(--ink);stroke-width:1.5}
+.lab text{fill:var(--lt);font-size:12px;font-family:Verdana,sans-serif;font-weight:700}
+.lab.seen rect{fill:var(--a);stroke:var(--a)}
+.lab.seen text{fill:var(--panel)}
+.lab:focus{outline:3px solid var(--ink)}
+#info{min-height:4.5em}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0}
+label.o{display:block;margin:4px 0}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer}
+.code{border:3px dashed var(--a);border-radius:10px;padding:12px;text-align:center;font-size:1.3rem;font-weight:700;margin:12px 0}
+.good{color:var(--ok)}.wrong{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Межі біосфери</h1>
+<p>Натисніть на кожен підпис, щоб дізнатися більше. Прочитайте всі шість, а потім відповісте на запитання.</p>
+
+<section>
+<svg viewBox="0 0 540 310" role="img" aria-label="Схема біосфери: атмосфера, озоновий шар, гідросфера, літосфера">
+<rect x="0" y="0" width="540" height="190" fill="var(--sky)"/>
+<rect x="0" y="190" width="340" height="120" fill="var(--land)"/>
+<rect x="0" y="190" width="340" height="22" fill="var(--soil)"/>
+<rect x="340" y="190" width="200" height="120" fill="var(--sea)"/>
+<line x1="0" x2="540" y1="45" y2="45" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="0" x2="340" y1="275" y2="275" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>
+<g fill="var(--tree)"><circle cx="60" cy="170" r="16"/><circle cx="105" cy="165" r="19"/><circle cx="150" cy="172" r="14"/></g>
+<g stroke="var(--soil)" stroke-width="4"><line x1="60" y1="186" x2="60" y2="190"/><line x1="105" y1="184" x2="105" y2="190"/><line x1="150" y1="186" x2="150" y2="190"/></g>
+<path d="M210 120 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<ellipse cx="440" cy="240" rx="18" ry="8" fill="var(--panel)"/><path d="M458 240 l12 -7 v14z" fill="var(--panel)"/>
+<g class="lab" id="b1" tabindex="0" role="button"><rect x="12" y="62" width="120" height="26" rx="6"/><text x="22" y="80">Атмосфера</text></g>
+<g class="lab" id="b2" tabindex="0" role="button"><rect x="330" y="26" width="200" height="26" rx="6"/><text x="340" y="44">Верхня межа: озоновий шар</text></g>
+<g class="lab" id="b3" tabindex="0" role="button"><rect x="380" y="130" width="130" height="26" rx="6"/><text x="390" y="148">Гідросфера</text></g>
+<g class="lab" id="b4" tabindex="0" role="button"><rect x="12" y="228" width="120" height="26" rx="6"/><text x="22" y="246">Літосфера</text></g>
+<g class="lab" id="b5" tabindex="0" role="button"><rect x="120" y="278" width="200" height="26" rx="6"/><text x="130" y="296">Нижня межа в літосфері</text></g>
+</svg>
+<div id="b6btn" style="margin-top:8px"><button id="live" type="button">Живі організми</button></div>
+<p id="info" aria-live="polite"></p>
+<p><small>Схема умовна, масштаб не дотримано.</small></p>
+</section>
+
+<section id="quiz" style="display:none">
+<h2>Перевірте себе</h2>
+<fieldset><legend>1. Хто створив вчення про біосферу?</legend>
+<label class="o"><input type="radio" name="q1" value="0"> Чарлз Дарвін</label>
+<label class="o"><input type="radio" name="q1" value="1"> Володимир Вернадський</label>
+<label class="o"><input type="radio" name="q1" value="0"> Грегор Мендель</label></fieldset>
+<fieldset><legend>2. Що вважають верхньою межею біосфери?</legend>
+<label class="o"><input type="radio" name="q2" value="1"> Озоновий шар</label>
+<label class="o"><input type="radio" name="q2" value="0"> Хмари</label>
+<label class="o"><input type="radio" name="q2" value="0"> Поверхню Землі</label></fieldset>
+<fieldset><legend>3. Що забезпечує колообіг речовин у біосфері?</legend>
+<label class="o"><input type="radio" name="q3" value="0"> Лише вітер</label>
+<label class="o"><input type="radio" name="q3" value="1"> Живі організми та енергія Сонця</label>
+<label class="o"><input type="radio" name="q3" value="0"> Лише виверження вулканів</label></fieldset>
+<button type="button" id="chk">Перевірити</button>
+<p id="res"></p><div id="code"></div>
+</section>
+</main>
+<script>
+const T={
+b1:'Атмосфера: повітряна оболонка Землі. Життя в ній зосереджене в нижніх шарах, де є кисень, вуглекислий газ і волога. Тут літають птахи, комахи, переносяться спори й пилок.',
+b2:'Верхня межа біосфери: озоновий шар на висоті приблизно 20–25 км. Він затримує згубне ультрафіолетове випромінювання Сонця. Вище його життя без захисту неможливе.',
+b3:'Гідросфера: води океанів, морів, річок, озер і підземні води. Життя поширене в ній майже повністю, від поверхні до найглибших западин океану.',
+b4:'Літосфера: тверда оболонка Землі. Життя зосереджене в ґрунті, тонкому шарі кількох десятків сантиметрів, де живуть рослини, гриби, бактерії й тварини.',
+b5:'Нижня межа біосфери в літосфері: на глибині кількох кілометрів, куди проникають деякі бактерії. Глибше високі температури та тиск роблять життя неможливим.',
+b6:'Живі організми: біосфера складається з усіх живих істот і середовищ, які вони заселяють. Організми перетворюють речовини та енергію й підтримують колообіг речовин на планеті.'
+};
+const seen=new Set();
+function show(id){
+  document.getElementById('info').textContent=T[id];
+  seen.add(id);
+  const el=document.getElementById(id);
+  if(id==='b6')document.getElementById('live').style.background='var(--a)';
+  else el.classList.add('seen');
+  if(seen.size===6)document.getElementById('quiz').style.display='block';
+}
+['b1','b2','b3','b4','b5'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('click',()=>show(id));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(id);}});
+});
+document.getElementById('live').onclick=()=>show('b6');
+document.getElementById('chk').onclick=()=>{
+  let ok=0,empty=false;
+  ['q1','q2','q3'].forEach(n=>{
+    const r=document.querySelector(`input[name=${n}]:checked`);
+    if(!r)empty=true;else ok+=+r.value;
+  });
+  const res=document.getElementById('res'),code=document.getElementById('code');
+  if(empty){res.textContent='Дайте відповідь на всі запитання.';code.innerHTML='';return;}
+  res.innerHTML=`Правильних відповідей: ${ok} з 3`;
+  code.innerHTML=ok===3?'<div class="code">Кодове слово: БІОСФЕРА</div>':'<p class="wrong">Перечитайте підписи на схемі та спробуйте ще.</p>';
+};
+</script>
+</body>
+</html>
