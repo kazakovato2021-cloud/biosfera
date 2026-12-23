@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Керуй екосистемою</title>
+<meta name="claude:search" content="Простий симулятор екосистеми українською: вовки, олені та рослини. Учасники змінюють умови, дивляться на графік і виконують п’ять дослідницьких завдань.">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--ink:#12322b;--box:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1f1a;--ink:#e6f0ea;--box:#172b25}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Verdana,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+.box{background:var(--box);border-radius:10px;padding:12px;margin:12px 0}
+input[type=range],textarea{width:100%;box-sizing:border-box;font:inherit}
+svg{width:100%;height:auto;display:block}
+.k{display:inline-block;margin-right:14px;font-weight:700}
+#done{font-weight:700;font-size:1.1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Станція 2. Керуй екосистемою</h1>
+<p>Змінюйте умови й спостерігайте, що відбувається за 40 років. Це спрощена модель, числа умовні.</p>
+<div class="box">
+<label>Вовки на початку: <b id="wv"></b><input type="range" id="w" min="0" max="40" value="24"></label>
+<label>Полювання людей на оленів: <b id="hv"></b><input type="range" id="h" min="0" max="30" step="5" value="0"></label>
+<label><input type="checkbox" id="dry"> Посуха</label>
+</div>
+<div class="box">
+<div><span class="k" style="color:#2e9e4f">▬ Рослини</span><span class="k" style="color:#d08a1e">▬ Олені</span><span class="k" style="color:#d6453d">▬ Вовки</span></div>
+<svg viewBox="0 0 400 210" role="img" aria-label="Графік зміни кількості рослин, оленів і вовків"></svg>
+<p id="now" aria-live="polite"></p>
+</div>
+<h2>Дослідницькі завдання</h2>
+<div id="tasks"></div>
+<p id="done" aria-live="polite"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function run(){
+let V=62,D=25,W=+$('#w').value;const h=$('#h').value/100,K=$('#dry').checked?50:100,dt=.05;
+$('#wv').textContent=W;$('#hv').textContent=Math.round(h*100)+'%';
+const P=[[V,D,W]];
+for(let y=1;y<=40;y++){
+for(let i=0;i<20;i++){
+const a=V*(.8*(1-V/K)-.012*D),b=D*(.01*V-.15-.02*W-h),c=W*(.01*D-.25);
+V=Math.max(1,V+a*dt);D=Math.max(0,D+b*dt);W=Math.max(0,W+c*dt);
+}
+P.push([V,D,W]);
+}
+const top=Math.max(80,...P.flat());
+let s='<path d="M30 10V185H395" fill="none" stroke="currentColor"/><g fill="currentColor" font-size="11"><text x="30" y="200">0</text><text x="200" y="200">роки</text><text x="380" y="200">40</text><text x="4" y="16">'+Math.round(top)+'</text></g>';
+['#2e9e4f','#d08a1e','#d6453d'].forEach((col,j)=>{
+s+=`<polyline fill="none" stroke="${col}" stroke-width="3" points="${P.map((p,i)=>(30+i*9.1)+','+(185-p[j]/top*175)).join(' ')}"/>`});
+$('svg').innerHTML=s;
+$('#now').textContent=`Через 40 років: рослини ${Math.round(V)}, олені ${Math.round(D)}, вовки ${Math.round(W)}.`;
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=run);
+const T=['Залиште 24 вовки, без полювання та посухи. Скільки рослин і оленів буде через 40 років?',
+'Приберіть вовків (0). Як змінилася кількість оленів?',
+'Залиште 0 вовків. Що сталося з рослинами і чому?',
+'Поверніть 24 вовки й увімкніть посуху. Кого з трьох стало менше?',
+'Вимкніть посуху, приберіть вовків і додайте полювання 30%. Чи замінюють мисливці вовків повністю?'];
+$('#tasks').innerHTML=T.map((t,i)=>`<div class="box"><label>${i+1}. ${t}<textarea rows="2" placeholder="Ваш висновок"></textarea></label></div>`).join('');
+const A=[...document.querySelectorAll('textarea')];
+A.forEach(a=>a.oninput=()=>{$('#done').textContent=A.every(x=>x.value.trim())?'Дослідження завершено! Поверніться й дайте відповідь на запитання в Genially.':''});
+run();
+</script>
+</body>
+</html>
